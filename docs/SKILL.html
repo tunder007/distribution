@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribution / global-sync — skill (human operator guide)</title>
+<style>
+  :root{--bg:#0b0f14;--panel:#121821;--line:#243140;--ink:#e6edf3;--muted:#9fb0c0;--faint:#6f8298;--blue:#58a6ff;--violet:#a371f7;--green:#3fb950;--amber:#d29922}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#0b0f14,#0d131b);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:40px 22px 80px}
+  a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+  code{background:#0e141c;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cdd9e5}
+  pre{background:#0e141c;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font:12.5px/1.5 ui-monospace,Menlo,monospace;color:#cdd9e5}
+  h1{font-size:29px;margin:0 0 6px;letter-spacing:-.5px}h2{font-size:20px;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}h3{font-size:16px;margin:22px 0 8px;color:#cdd9e5}
+  p{margin:10px 0}.sub{color:var(--muted);font-size:14px}.meta{color:var(--faint);font-size:13px;margin-top:8px}
+  .note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:10px;padding:13px 16px;margin:16px 0;font-size:14px}
+  .prob{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:13px 16px;margin:16px 0;font-size:14px;color:var(--muted)}
+  .pills span{display:inline-block;font-size:12px;border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:3px 11px;margin:3px 5px 3px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}tbody tr:hover{background:rgba(88,166,255,.04)}td.c{text-align:center}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-left:3px solid var(--blue)}
+  .card.w{border-left-color:var(--violet)}
+  .card h4{margin:0 0 4px;font-size:15px;display:flex;gap:8px;align-items:center}.card .n{font-size:11px;color:var(--faint);font-weight:700;background:#0e141c;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+  .card .w-tag{font-size:10px;color:#d2a8ff;border:1px solid rgba(163,113,247,.4);border-radius:5px;padding:1px 6px}.card p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+  ul.clean{list-style:none;padding:0;margin:10px 0}ul.clean li{padding:6px 0 6px 24px;position:relative;border-bottom:1px solid rgba(36,49,64,.5);font-size:14px}ul.clean li:last-child{border-bottom:0}
+  li.ok::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}li.dot::before{content:"◆";position:absolute;left:0;color:var(--blue);font-size:9px;top:11px}
+  .foot{color:var(--faint);font-size:13px;border-top:1px solid var(--line);margin-top:42px;padding-top:16px}
+  @media(max-width:740px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Distribution / global-sync</h1>
+  <div class="sub">Human operator guide. Packages the other skills so they're reusable <b>everywhere</b>:
+  it <b>discovers</b> whatever skills a repo contains (now and in future), then distributes them two ways —
+  <b>globally</b> into <code>~/.claude</code> + <code>~/.cursor</code>, and as a <b>copyable template</b> that
+  bootstraps a new repo at this repo's quality bar. Satisfies the standing "both / a template repo" decision,
+  across Claude · Codex · Cursor.</div>
+  <div class="meta">Status: built (self-test passing) · Targets: Claude Code · Codex · Cursor</div>
+
+  <div class="note"><b>About these two files.</b> <code>README.md</code> is the AI-optimized source of truth;
+  this <code>README.html</code> is the human view generated from it. Convention: <b>.md = AI optimization,
+  .html = human view.</b></div>
+
+  <h2>The problem it solves</h2>
+  <div class="prob">"A skill that only lives in one repo doesn't help the next project." Skills authored here are
+  valuable but <b>stranded</b>. We need globally-available skills <i>and</i> a copyable template that drops the
+  entry-contract, conventions, and skills into a new repo. And it must generalize — discover <b>whatever skills
+  exist</b>, not a frozen list — so adding a skill later needs no change here.</div>
+
+  <h2>What it does — 5 functionalities</h2>
+  <p class="sub">01 discovers the skill set; 02/03 plan the two distribution targets; 04 is the shared, idempotent,
+  backed-up writer both use; 05 is the human bootstrap procedure. Each has its own doc under
+  <code>functionalities/</code>.</p>
+  <div class="cards">
+    <div class="card"><h4><span class="n">01</span> Skill discovery</h4><p>Unions three surfaces (<code>.claude/skills</code>, <code>.cursor/rules</code>, <code>tasks/*/scripts</code>) into one skill set — no hand-maintained list.</p></div>
+    <div class="card w"><h4><span class="n">02</span> Global sync <span class="w-tag">writes</span></h4><p>Copies skills to <code>&lt;home&gt;/.claude/skills</code> and rules to <code>&lt;home&gt;/.cursor/rules</code> so they're available in every project.</p></div>
+    <div class="card w"><h4><span class="n">03</span> Template build <span class="w-tag">writes</span></h4><p>Builds a copyable starter: skills + byte-identical <code>CLAUDE.md</code>/<code>AGENTS.md</code> placeholders + bootstrap + manifest.</p></div>
+    <div class="card w"><h4><span class="n">04</span> Idempotent apply &amp; backup <span class="w-tag">writer</span></h4><p>The shared writer: skips unchanged files, backs up overwrites, defines the no-silent-drift propagation path.</p></div>
+    <div class="card"><h4><span class="n">05</span> Bootstrap guide</h4><p>The three-command procedure: clone the template → Workspace Optimizer (generate) → Deterministic Checker (gate).</p></div>
+  </div>
+
+  <h2>Expected input</h2>
+  <table>
+    <thead><tr><th>Input</th><th>Required</th><th>Default</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>[repo]</code></td><td>no</td><td>current dir</td><td>The source repo to discover skills in.</td></tr>
+      <tr><td><code>--to-global</code></td><td>no</td><td>off</td><td>Select the global target (<code>&lt;home&gt;/.claude</code> + <code>&lt;home&gt;/.cursor</code>).</td></tr>
+      <tr><td><code>--template &lt;dir&gt;</code></td><td>no</td><td>off</td><td>Build a copyable starter at <code>&lt;dir&gt;</code>.</td></tr>
+      <tr><td><code>--home &lt;dir&gt;</code></td><td>no</td><td><code>$HOME</code></td><td>Override the home for global sync (self-test uses a TEMP home).</td></tr>
+      <tr><td><code>--write</code></td><td>no</td><td>off (dry-run)</td><td>Required to actually write; otherwise prints the plan.</td></tr>
+      <tr><td><code>--no-backup</code></td><td>no</td><td>off</td><td>By default every overwritten file is backed up first.</td></tr>
+    </tbody>
+  </table>
+  <div class="pills"><b style="font-size:13px;color:var(--muted)">Invoke:</b>
+    <span>Claude: <code>/skill-distribution [repo]</code></span>
+    <span>Codex: AGENTS.md → <code>scripts/sync.mjs</code></span>
+    <span>Cursor: <code>skill-distribution.mdc</code></span></div>
+  <p class="sub"><b>Default is read-only (dry-run).</b> Nothing is written unless <code>--write</code> is passed.</p>
+
+  <h2>Modes</h2>
+  <table>
+    <thead><tr><th>Mode</th><th>Command</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Discover (plan)</td><td><code>sync.mjs [repo]</code></td><td>List discovered skills + the global plan. Writes nothing.</td></tr>
+      <tr><td>Global</td><td><code>sync.mjs [repo] --to-global --write</code></td><td>Copy skills → <code>&lt;home&gt;/.claude/skills</code>, rules → <code>&lt;home&gt;/.cursor/rules</code>.</td></tr>
+      <tr><td>Template</td><td><code>sync.mjs [repo] --template &lt;dir&gt; --write</code></td><td>Build a starter at <code>&lt;dir&gt;</code> (skills + scaffold + manifest).</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Discovery — what counts as a skill</h2>
+  <p class="sub">Three independent surfaces, unioned by slug. A skill present in <b>any</b> surface is found. A
+  <code>tasks/*</code> folder with no <code>scripts/</code> and no shell is not a skill.</p>
+  <table>
+    <thead><tr><th>Surface</th><th>Looks like</th><th>Becomes</th></tr></thead>
+    <tbody>
+      <tr><td>Claude shell</td><td><code>.claude/skills/&lt;slug&gt;/SKILL.md</code></td><td><code>skillMd</code></td></tr>
+      <tr><td>Cursor shell</td><td><code>.cursor/rules/&lt;slug&gt;.mdc</code></td><td><code>cursorRule</code></td></tr>
+      <tr><td>Implementation</td><td><code>tasks/skill-&lt;slug&gt;/</code> (or any <code>tasks/*</code> with <code>scripts/</code>)</td><td><code>scriptsDir</code></td></tr>
+    </tbody>
+  </table>
+  <p class="sub">Pure core: <code>discoverSkills(root)</code> → <code>[{ slug, skillMd, cursorRule, scriptsDir }]</code>;
+  <code>planSync(root, skills, target)</code> → <code>[{ from, to, action }]</code> with action ∈ copy/update/unchanged.</p>
+
+  <h2>Where things land</h2>
+  <table>
+    <thead><tr><th>Source surface</th><th>Global target</th><th>Template target</th></tr></thead>
+    <tbody>
+      <tr><td><code>SKILL.md</code></td><td><code>&lt;home&gt;/.claude/skills/&lt;slug&gt;/SKILL.md</code></td><td><code>&lt;dir&gt;/.claude/skills/&lt;slug&gt;/SKILL.md</code></td></tr>
+      <tr><td><code>cursorRule</code></td><td><code>&lt;home&gt;/.cursor/rules/&lt;slug&gt;.mdc</code></td><td><code>&lt;dir&gt;/.cursor/rules/&lt;slug&gt;.mdc</code></td></tr>
+      <tr><td><code>scriptsDir</code></td><td><code>&lt;home&gt;/.claude/skills/&lt;slug&gt;/scripts/**</code> (bundled)</td><td><code>&lt;dir&gt;/tasks/skill-&lt;slug&gt;/scripts/**</code> (repo layout)</td></tr>
+    </tbody>
+  </table>
+  <p class="sub">The template also writes byte-identical <code>CLAUDE.md</code>/<code>AGENTS.md</code> placeholders,
+  <code>bootstrap-new-project.md</code>, and <code>template-MANIFEST.json</code> listing the included skills.</p>
+
+  <h2>Safety &amp; determinism guarantees</h2>
+  <ul class="clean">
+    <li class="ok"><b>Dry-run by default</b> — no writes without <code>--write</code>; the plan is printed first.</li>
+    <li class="ok"><b>Idempotent</b> — <code>unchanged</code> entries are skipped; a second run is a no-op.</li>
+    <li class="ok"><b>Backups</b> — every overwritten file is copied under <code>.distribution/backup/&lt;run&gt;/</code> first.</li>
+    <li class="ok"><b>Sandboxed</b> — every destination is under the chosen target; the self-test passes a TEMP home and asserts no write escapes it. It <b>never touches the real ~/.claude</b>.</li>
+    <li class="ok"><b>No secrets / project values</b> baked into the template (generic placeholders; manifest lists only paths).</li>
+    <li class="ok"><b>Deterministic</b> — zero dependencies; no randomness; the only clock use is the backup folder name, never inside an artifact.</li>
+  </ul>
+
+  <h2>Acceptance criteria (from the task)</h2>
+  <ul class="clean">
+    <li class="ok">A fresh repo from the template can pass the checker on day one — template ships the scaffold + skills; the bootstrap runs Optimizer (generate) → Checker (gate).</li>
+    <li class="ok">Same skill behaves identically via Claude/Codex/Cursor — three shells reference one source (parity by construction).</li>
+    <li class="ok">Updating a skill has a defined propagation path — edit in source, re-run the idempotent sync; dry-run surfaces every <code>update</code>.</li>
+    <li class="ok">No secrets or project-specific values in the template (generic placeholders only).</li>
+  </ul>
+
+  <h2>Build status &amp; what's next</h2>
+  <ul class="clean">
+    <li class="ok">This spec + 5 functionality docs + this human guide.</li>
+    <li class="ok"><b>Implementation:</b> <code>scripts/</code> — zero-dependency Node. Pure core <code>lib/run.mjs</code> (<code>discoverSkills</code> / <code>planSync</code> / <code>applyPlan</code> / <code>buildTemplate</code>), helpers <code>lib/util.mjs</code>, thin CLI <code>sync.mjs</code> (discover/plan · <code>--to-global</code> · <code>--template</code> · dry-run by default · <code>--write</code> · backups).</li>
+    <li class="ok"><b>Cross-tool shells:</b> Claude <code>.claude/skills/skill-distribution/SKILL.md</code>, the <code>AGENTS.md</code> (and identical <code>CLAUDE.md</code>) reference, Cursor <code>.cursor/rules/skill-distribution.mdc</code>.</li>
+    <li class="ok"><b>Self-test:</b> builds a throwaway source with two fake skills and a TEMP home under <code>/tmp/distribution-selftest</code>; asserts discovery finds both, <code>--to-global</code> copies SKILL.md + rule + scripts (never escaping the temp home), a second apply is idempotent, and <code>--template</code> builds the starter + manifest. <b>PASSED.</b></li>
+    <li class="dot"><b>Next (optional):</b> a <code>--prune</code> mode; a <code>degit</code>-able published template repo.</li>
+  </ul>
+  <h3>How to run</h3>
+  <pre>node tasks/distribution-template-and-global-sync/scripts/sync.mjs .                          # discover + plan (dry-run)
+node tasks/distribution-template-and-global-sync/scripts/sync.mjs . --to-global --write       # sync to ~/.claude + ~/.cursor
+node tasks/distribution-template-and-global-sync/scripts/sync.mjs . --template ~/dev/starter --write
+node tasks/distribution-template-and-global-sync/scripts/self-test.mjs                        # offline gate (temp home)</pre>
+  <p class="sub">Default is dry-run (read-only). On <code>--write</code>, overwritten files are backed up to
+  <code>.distribution/backup/&lt;run&gt;/</code>. Use <code>--home &lt;dir&gt;</code> to target a non-default home.</p>
+
+  <div class="foot">Source of truth: <code>README.md</code> (this is the generated human view). Functionality details:
+  <code>functionalities/01…05.md</code>. Bootstrap: <code>bootstrap-new-project.md</code>. Task:
+  <code>../09-distribution-template-and-global-sync.md</code>. Composes with:
+  <code>../skill-workspace-optimizer/</code> + <code>../skill-deterministic-checker/</code>.</div>
+
+</div>
+</body>
+</html>

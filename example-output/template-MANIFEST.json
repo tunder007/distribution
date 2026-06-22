@@ -1,0 +1,62 @@
+{
+  "template": "lumen-skill-template",
+  "description": "Copyable starter: entry-contract scaffold + .claude/skills + .cursor/rules + tasks/skill-* scripts.",
+  "skills": [
+    {
+      "slug": "design-language",
+      "claude": null,
+      "cursor": null,
+      "scripts": "tasks/skill-design-language/scripts/"
+    },
+    {
+      "slug": "deterministic-checker",
+      "claude": ".claude/skills/deterministic-checker/SKILL.md",
+      "cursor": ".cursor/rules/deterministic-checker.mdc",
+      "scripts": "tasks/skill-deterministic-checker/scripts/"
+    },
+    {
+      "slug": "distribution-template-and-global-sync",
+      "claude": null,
+      "cursor": null,
+      "scripts": "tasks/skill-distribution-template-and-global-sync/scripts/"
+    },
+    {
+      "slug": "feature-structure-creator",
+      "claude": null,
+      "cursor": null,
+      "scripts": "tasks/skill-feature-structure-creator/scripts/"
+    },
+    {
+      "slug": "github-sync",
+      "claude": null,
+      "cursor": null,
+      "scripts": "tasks/skill-github-sync/scripts/"
+    },
+    {
+      "slug": "oss-track",
+      "claude": null,
+      "cursor": null,
+      "scripts": "tasks/skill-oss-track/scripts/"
+    },
+    {
+      "slug": "railway-deploy",
+      "claude": null,
+      "cursor": null,
+      "scripts": "tasks/skill-railway-deploy/scripts/"
+    },
+    {
+      "slug": "vercel-deploy",
+      "claude": null,
+      "cursor": null,
+      "scripts": "tasks/skill-vercel-deploy/scripts/"
+    },
+    {
+      "slug": "workspace-optimizer",
+      "claude": ".claude/skills/workspace-optimizer/SKILL.md",
+      "cursor": ".cursor/rules/workspace-optimizer.mdc",
+      "scripts": "tasks/skill-workspace-optimizer/scripts/"
+    }
+  ],
+  "bootstrap": "bootstrap-new-project.md",
+  "note": "Run Workspace Optimizer to generate CLAUDE.md/AGENTS.md, then Deterministic Checker as the gate."
+}

@@ -1,0 +1,89 @@
+
+Distribution / global-sync — lumen-hackathon
+Discovered 9 skill(s):
+  • design-language          [scripts]
+  • deterministic-checker    [claude+cursor+scripts]
+  • distribution-template-and-global-sync [scripts]
+  • feature-structure-creator [scripts]
+  • github-sync              [scripts]
+  • oss-track                [scripts]
+  • railway-deploy           [scripts]
+  • vercel-deploy            [scripts]
+  • workspace-optimizer      [claude+cursor+scripts]
+
+Target: GLOBAL  ~/.claude + ~/.cursor  (dry-run)
+  copy      ~/.claude/skills/design-language/scripts/gen-css.mjs
+  copy      ~/.claude/skills/design-language/scripts/lib/run.mjs
+  copy      ~/.claude/skills/design-language/scripts/lib/util.mjs
+  copy      ~/.claude/skills/design-language/scripts/lint-tokens.mjs
+  copy      ~/.claude/skills/design-language/scripts/package.json
+  copy      ~/.claude/skills/design-language/scripts/self-test.mjs
+  copy      ~/.claude/skills/deterministic-checker/SKILL.md
+  copy      ~/.claude/skills/deterministic-checker/scripts/check.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/config.default.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/lib/run.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/lib/util.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/lib/walk.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/package.json
+  copy      ~/.claude/skills/deterministic-checker/scripts/probes/01-file-inventory.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/probes/02-index-integrity.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/probes/03-link-resolution.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/probes/04-entry-contract.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/probes/05-schema-uniformity.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/probes/06-code-determinism.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/probes/07-drift-detection.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/report/render-html.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/report/render-md.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/report/score.mjs
+  copy      ~/.claude/skills/deterministic-checker/scripts/self-test.mjs
+  copy      ~/.claude/skills/distribution-template-and-global-sync/scripts/lib/run.mjs
+  copy      ~/.claude/skills/distribution-template-and-global-sync/scripts/lib/util.mjs
+  copy      ~/.claude/skills/distribution-template-and-global-sync/scripts/package.json
+  copy      ~/.claude/skills/distribution-template-and-global-sync/scripts/self-test.mjs
+  copy      ~/.claude/skills/distribution-template-and-global-sync/scripts/sync.mjs
+  copy      ~/.claude/skills/feature-structure-creator/scripts/create.mjs
+  copy      ~/.claude/skills/feature-structure-creator/scripts/lib/run.mjs
+  copy      ~/.claude/skills/feature-structure-creator/scripts/lib/util.mjs
+  copy      ~/.claude/skills/feature-structure-creator/scripts/package.json
+  copy      ~/.claude/skills/feature-structure-creator/scripts/self-test.mjs
+  copy      ~/.claude/skills/feature-structure-creator/scripts/templates/render-html.mjs
+  copy      ~/.claude/skills/feature-structure-creator/scripts/templates/schema.mjs
+  copy      ~/.claude/skills/github-sync/scripts/lib/run.mjs
+  copy      ~/.claude/skills/github-sync/scripts/lib/util.mjs
+  copy      ~/.claude/skills/github-sync/scripts/package.json
+  copy      ~/.claude/skills/github-sync/scripts/self-test.mjs
+  copy      ~/.claude/skills/github-sync/scripts/sync.mjs
+  copy      ~/.claude/skills/oss-track/scripts/lib/render.mjs
+  copy      ~/.claude/skills/oss-track/scripts/lib/run.mjs
+  copy      ~/.claude/skills/oss-track/scripts/lib/util.mjs
+  copy      ~/.claude/skills/oss-track/scripts/oss-check.mjs
+  copy      ~/.claude/skills/oss-track/scripts/package.json
+  copy      ~/.claude/skills/oss-track/scripts/self-test.mjs
+  copy      ~/.claude/skills/railway-deploy/scripts/deploy.mjs
+  copy      ~/.claude/skills/railway-deploy/scripts/lib/run.mjs
+  copy      ~/.claude/skills/railway-deploy/scripts/lib/util.mjs
+  copy      ~/.claude/skills/railway-deploy/scripts/package.json
+  copy      ~/.claude/skills/railway-deploy/scripts/self-test.mjs
+  copy      ~/.claude/skills/vercel-deploy/scripts/deploy.mjs
+  copy      ~/.claude/skills/vercel-deploy/scripts/lib/run.mjs
+  copy      ~/.claude/skills/vercel-deploy/scripts/lib/util.mjs
+  copy      ~/.claude/skills/vercel-deploy/scripts/package.json
+  copy      ~/.claude/skills/vercel-deploy/scripts/self-test.mjs
+  copy      ~/.claude/skills/workspace-optimizer/SKILL.md
+  copy      ~/.claude/skills/workspace-optimizer/scripts/lib/detect.mjs
+  copy      ~/.claude/skills/workspace-optimizer/scripts/lib/run.mjs
+  copy      ~/.claude/skills/workspace-optimizer/scripts/lib/util.mjs
+  copy      ~/.claude/skills/workspace-optimizer/scripts/optimize.mjs
+  copy      ~/.claude/skills/workspace-optimizer/scripts/package.json
+  copy      ~/.claude/skills/workspace-optimizer/scripts/self-test.mjs
+  copy      ~/.claude/skills/workspace-optimizer/scripts/templates/cursor-rule.mjs
+  copy      ~/.claude/skills/workspace-optimizer/scripts/templates/entry-contract.mjs
+  copy      ~/.claude/skills/workspace-optimizer/scripts/templates/manifest.mjs
+  copy      ~/.cursor/rules/deterministic-checker.mdc
+  copy      ~/.cursor/rules/workspace-optimizer.mdc
+
+  69 new · 0 update · 0 unchanged
+
+(dry-run — no files written. Re-run with --to-global --write to copy globally,
+ or --template <dir> --write to build a starter template. --home <dir> overrides $HOME.)
+

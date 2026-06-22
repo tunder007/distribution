@@ -1,0 +1,41 @@
+{
+  "name": "@softeneers/distribution",
+  "version": "1.0.0",
+  "description": "Discover the skills in a repo and distribute them everywhere — copy to global ~/.claude + ~/.cursor, or build a copyable starter template.",
+  "type": "module",
+  "bin": {
+    "skill-sync": "./scripts/sync.mjs"
+  },
+  "scripts": {
+    "test": "node scripts/self-test.mjs",
+    "self-test": "node scripts/self-test.mjs"
+  },
+  "files": [
+    "scripts",
+    "bootstrap-new-project.md"
+  ],
+  "keywords": [
+    "claude",
+    "cursor",
+    "skills",
+    "sync",
+    "template",
+    "distribution"
+  ],
+  "author": "Softeneers <damian.tudor03@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tunder007/distribution.git"
+  },
+  "homepage": "https://github.com/tunder007/distribution#readme",
+  "bugs": {
+    "url": "https://github.com/tunder007/distribution/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
